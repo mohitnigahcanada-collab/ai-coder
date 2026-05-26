@@ -13,9 +13,9 @@ import random
 import math
 
 # --- CONFIGURATION ---
-# Replace with your actual API keys
-GROQ_API_KEY = "YOUR_GROQ_API_KEY"
-ELEVENLABS_API_KEY = "YOUR_ELEVENLABS_API_KEY"
+# API keys are retrieved from environment variables for security
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
+ELEVENLABS_API_KEY = os.environ.get("ELEVENLABS_API_KEY")
 
 # Groq Model for low latency
 GROQ_MODEL = "llama-3.1-8b-instant"
@@ -23,9 +23,9 @@ GROQ_MODEL = "llama-3.1-8b-instant"
 # Wake word
 WAKE_WORD = "nexus"
 
-# Initialize Clients (will need keys to function fully)
-groq_client = Groq(api_key=GROQ_API_KEY)
-el_client = ElevenLabs(api_key=ELEVENLABS_API_KEY)
+# Initialize Clients
+groq_client = Groq(api_key=GROQ_API_KEY) if GROQ_API_KEY else None
+el_client = ElevenLabs(api_key=ELEVENLABS_API_KEY) if ELEVENLABS_API_KEY else None
 
 class VioletFirewall(tk.Canvas):
     def __init__(self, master, **kwargs):

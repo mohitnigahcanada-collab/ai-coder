@@ -1,0 +1,9 @@
+groq
+duckduckgo-search
+elevenlabs
+SpeechRecognition
+pyautogui
+sounddevice
+soundfile
+playsound
+pyaudio
